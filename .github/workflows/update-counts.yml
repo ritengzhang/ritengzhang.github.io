@@ -1,0 +1,28 @@
+# Every Monday: refresh the Steam subscription numbers on the Portfolio pages.
+# By hand: Actions tab -> "Update subscription numbers" -> Run workflow. If a run fails, GitHub sends an email and the
+# pages keep last week's numbers.
+name: Update subscription numbers
+on:
+  schedule:
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/update_counts.py
+      - name: Commit and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then echo "nothing changed"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update subscription numbers"
+          git push
+          # a push made with this token may not start a Pages build by itself, so ask for one
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"
