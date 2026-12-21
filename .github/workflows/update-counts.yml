@@ -1,4 +1,4 @@
-# Every Monday: refresh the Steam subscription numbers on the Portfolio pages.
+# Every Monday, and when the item list or the script changes: refresh the Steam subscription numbers on the Portfolio pages.
 # By hand: Actions tab -> "Update subscription numbers" -> Run workflow. If a run fails, GitHub sends an email and the
 # pages keep last week's numbers.
 name: Update subscription numbers
@@ -6,6 +6,9 @@ on:
   schedule:
     - cron: "17 9 * * 1"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["tools/**", ".github/workflows/update-counts.yml"]
 permissions:
   contents: write
   pages: write
