@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>A Framework for Fast, Coverage-Checked GUI Regression Testing of Large Software with Coding Agents · Riteng Zhang (Gavin)</title>
+<meta name="description" content="When a coding agent regression-tests its changes to large software, every click, screenshot and decision is a model call, and each check repeats them all. This framework compiles a test the agent has worked out into code that later runs execute, and records which checks each run actually made."/>
+<meta property="og:title" content="A Framework for Fast, Coverage-Checked GUI Regression Testing of Large Software with Coding Agents · Riteng Zhang (Gavin)"/>
+<meta property="og:description" content="When a coding agent regression-tests its changes to large software, every click, screenshot and decision is a model call, and each check repeats them all. This framework compiles a test the agent has worked out into code that later runs execute, and records which checks each run actually made."/>
+<style>
+:root{--text:#494e52;--heading:#313537;--muted:#6b7379;--link:#24758f;--line:#edf0f2;--line-dark:#d6d6d6;--soft:#f7f8f9;--soft-blue:#eef8fb;--max:1180px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.6}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.masthead{border-bottom:1px solid var(--line);background:rgba(255,255,255,.96);position:sticky;top:0;z-index:10;backdrop-filter:blur(8px)}
+.masthead-inner{max-width:var(--max);margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.site-title{font-size:19px;font-weight:800;color:var(--heading);letter-spacing:-.02em}
+nav{display:flex;flex-wrap:wrap;gap:20px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.035em}
+nav a{color:#5f666c}nav a.current{color:var(--link)}
+h1,h2,h3{color:var(--heading);line-height:1.22}
+footer{margin-top:54px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+@media(max-width:900px){.masthead{position:static}.masthead-inner{align-items:flex-start;flex-direction:column;gap:12px}nav{gap:14px}}
+
+.article{max-width:760px;margin:0 auto;padding:40px 24px 70px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:18px}
+.article h1{font-size:34px;letter-spacing:-.02em;margin:0 0 12px}
+.byline{color:var(--muted);font-size:14px;margin:0 0 26px}
+.lead p{font-size:19px;color:#3f4448;line-height:1.55}
+.article h3{font-size:19px;margin:30px 0 10px}
+.article h2{font-size:24px;margin:44px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.article p{margin:0 0 16px}.article li{margin:6px 0}
+.table-wrap{overflow-x:auto;margin:16px 0 22px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.4}
+th,td{padding:9px 11px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--soft);color:var(--heading);font-weight:750;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+pre{background:#f6f8fa;border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto;font-size:12.5px;line-height:1.5}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,Menlo,monospace}
+.fig{margin:22px 0 26px}.fig img{width:100%;display:block;border:1px solid var(--line);border-radius:8px}
+.fig figcaption{color:var(--muted);font-size:13px;margin-top:7px}
+@media(max-width:600px){.article h1{font-size:27px}.lead p{font-size:17px}}
+</style>
+</head>
+<body>
+<header class="masthead"><div class="masthead-inner">
+<a class="site-title" href="../index.html">Riteng Zhang (Gavin)</a>
+<nav aria-label="Main navigation">
+<a href="../index.html#awards">Awards</a>
+<a href="../index.html#research-projects">Research</a>
+<a href="../index.html#teaching">Teaching</a>
+<a href="../projects.html" class="current" aria-current="page">Portfolio</a>
+</nav></div></header>
+<main class="article">
+<div class="crumb"><a href="../projects.html">Portfolio</a> › Writing</div>
+<h1>A Framework for Fast, Coverage-Checked GUI Regression Testing of Large Software with Coding Agents</h1>
+<p class="byline">Riteng Zhang (Gavin) · December 18, 2026</p>
+<div class="lead"><p>When a coding agent changes large software, it then has to run regression tests: check that nothing that used to work is now broken. On hard engineering problems this happens again and again, on the same small details, after every attempt. Each check is a long chain of steps: open the application, decide where to click, pick an option, take a screenshot, read it, decide the next step. Every step is a model call, many of them carry a screenshot, and so one check costs many turns and a lot of tokens. The next check then walks the whole chain again from scratch, although the path has not changed.</p>
+<p>The idea of this framework is to do that work once. After the agent has worked a check out, the steps are compiled into code: a fixed sequence of commands and skill calls that later runs simply execute. The model is called back only when the script reaches a screen it does not know. Every run also records which checks it actually made, so a test cannot get faster by quietly checking less. On the same test, with the same result, the agent driving by hand took 22 to 46 model turns; the script took 1 to 3, at roughly a tenth of the tokens.</p>
+</div>
+<figure class="fig"><a href="../assets/agent-testing/framework.png"><img src="../assets/agent-testing/framework.png" alt="Five stages: explore with the coding agent, compile into a macro, replay without model calls, refine from each run, and keep a new version only if it still makes every check" loading="lazy"/></a><figcaption>The framework at a glance. The model is needed in step 1, and in step 3 only when a screen is new.</figcaption></figure>
+<h2>Motivation</h2>
+<p>In large software, most testing is not about finding new bugs. A detail changes, and the same handful of steps has to be replayed to check it: launch, load, click through the same screens, read a few values, compare a picture. In a game, one pass of a typical check takes ten-odd minutes, and on a busy day it is needed dozens of times.</p>
+<p>A coding agent can do this the way a person would: take a screenshot, look at it, click, take another. It works, but every run pays full price again for a path the agent has already walked. We went back over 21 agent sessions that tested our game, about 55 hours in all, to see where the time went.</p>
+<figure class="fig"><a href="../assets/agent-testing/time-split.png"><img src="../assets/agent-testing/time-split.png" alt="The agents spent their time thinking, sleeping and reading screenshots" loading="lazy"/></a><figcaption>Source: logs of 21 earlier agent sessions that tested the game.</figcaption></figure>
+<p>The model’s own thinking took most of it. Fixed sleeps came next: click Start, sleep, take a screenshot, and either the game had been ready for a while or it still wasn’t. Meanwhile a probe we had already put into the game, which can simply report the current turn or who owns a city, was called 19 times against 2,104 screenshots.</p>
+<p>So the aim is to run the steps we already know without calling the model, to ask the application for its state instead of reading pixels, and to wait for signals instead of timers, without any of this quietly dropping a check.</p>
+<h2>Background and related work</h2>
+<p>Recording a path once and replaying it without the model is not a new idea: several groups published versions of it in 2026. The closest:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Work</th>
+<th>What gets reused</th>
+<th>Setting</th>
+<th>How it differs from ours</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/abs/2605.21082" rel="noopener noreferrer" target="_blank">AutoRPA</a> (ICML 2026)</td>
+<td>GUI trajectories compiled into programs, repaired after failed runs</td>
+<td>Computer-use tasks</td>
+<td>82–96% fewer tokens; scored on task success, not on finding bugs</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2506.05079" rel="noopener noreferrer" target="_blank">ScenGen</a> (TOSEM)</td>
+<td>Scenarios a model explored, saved as scripts for regression tests</td>
+<td>Android apps</td>
+<td>Plain record and replay: no learned waits, no refinement</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2610.31712" rel="noopener noreferrer" target="_blank">Reuse, Rewrite, or Reject</a></td>
+<td>Actions with pre- and post-condition checks, run directly; falls back to the agent</td>
+<td>Android phones and emulators</td>
+<td>78–90% fewer tokens; task completion, not testing; waits are not learned</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2611.31570" rel="noopener noreferrer" target="_blank">Buddy</a> (Riot Games)</td>
+<td>Successful play runs turned into task networks that replay with no model calls</td>
+<td>An in-house RPG</td>
+<td>The closest to ours; tests with seeded bugs, but keeps no per-run record of which checks ran</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2612.22033" rel="noopener noreferrer" target="_blank">ExperienceCompiler</a></td>
+<td>Solved requests compiled into tools that are checked by replay</td>
+<td>A tool-use benchmark</td>
+<td>38–72% fewer output tokens at the same accuracy; task completion, not testing</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2611.05873" rel="noopener noreferrer" target="_blank">AdaptiTest</a></td>
+<td>Routes and recovery tips kept as experience, each with a scope and an expiry</td>
+<td>Android regression tests</td>
+<td>Experience is a hint in the prompt and the model still decides each step; no cost figures</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2612.13341" rel="noopener noreferrer" target="_blank">EvoSkillQA</a></td>
+<td>A change to a skill is accepted only after it replays past cases</td>
+<td>Question-answering skills</td>
+<td>The same idea of a gate against regressions; not GUI testing, no cost figures</td>
+</tr>
+</tbody>
+</table></div>
+<p>Regression testing needs one more thing that these systems don’t track. A test is worth what it checks, and every trick that makes a replay faster (a shorter wait, a skipped screen, one screenshot fewer) can drop a check without anyone noticing. Work that measures savings scores whether the task got done. Work that measures bug-finding doesn’t count the cost of running the same test again and again. We did not find anyone keeping what a run saved and what it skipped in the same record, and that is what our framework adds.</p>
+<p>We read most of these papers only at the abstract level, so take the right-hand column as a rough map.</p>
+<h2>The framework</h2>
+<p>The framework turns repeated GUI tests into macros and keeps them honest. We use “macro” in the old sense: a recorded sequence of steps you replay with one command, like a macro in a spreadsheet. Testing people usually say record-and-replay script; the papers above say program, task network or tool. The figure at the top shows the cycle; this section shows what each part looks like.</p>
+<h3>A macro</h3>
+<p>A macro is a short file. Its steps drive the application, and its checks decide pass or fail. This is a trimmed copy of the macro for the new-game test in the results below.</p>
+<pre><code class="language-yaml">name: newgame_camera_shot
+version: 5
+steps:
+  - {op: launch, timeout: 180}
+  - {op: wait_state, state: main_menu, timeout: 150, nudge_key: Escape, nudge_every: 4}
+  - {op: act, action: new_campaign}
+  - {op: act, action: start_campaign}
+  # the log says READY about 60 s before Continue appears: wait for the button
+  - {op: wait_any, states: [loading_done, campaign_map], timeout: 600}
+  - {op: act, action: continue_after_loading}
+  - {op: wait_log, pattern: '\[zz_at\] READY', timeout: 120}
+  - {op: act, id: popups, action: close_all_event_popups}
+  - {op: exec, id: facts, code: &quot;return AT.facts()&quot;}   # ask the game through the probe
+  - {op: act, id: camera, action: camera_to_region}
+  - {op: shot, id: shot, view: &quot;{view}&quot;}               # the one screenshot, compared with a baseline
+  - {op: log_grep, id: script_errors, pattern: &quot;SCRIPT ERROR|Lua error&quot;}
+checks:
+  - {id: &quot;campaign loaded on turn 1&quot;, readout: facts, expect: &quot;^FACTS turn=1 &quot;}
+  - {id: &quot;pop-ups closed&quot;, readout: popups, expect: &quot;left=0&quot;}
+  - {id: &quot;no script errors&quot;, readout: script_errors, expect_count: 0}
+  - {id: &quot;camera reached the region&quot;, readout: camera, expect: '^CAM \S+ x='}
+</code></pre>
+<p>Compiling turns the agent’s session into this form: its fixed sleeps become waits for a screen or a log line, the screenshots it looked at become comparisons with a baseline, and its text searches become readings.</p>
+<h3>Cheapest layer first</h3>
+<p>Each step is done by the cheapest means that works, and the model is the last resort.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>What it is</th>
+<th>Model involved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read state</td>
+<td>The application’s scripting interface, logs or files</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Replay</td>
+<td>Macros and recorded actions; screens recognised by small image fingerprints</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Small model (planned)</td>
+<td>Single judgements on a cropped image</td>
+<td>A little</td>
+</tr>
+<tr>
+<td>Strong model</td>
+<td>New screens, recovery from failure, final verdicts</td>
+<td>Only when needed</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Operating notes</h3>
+<p>What the agent learns about an application is kept as five kinds of notes, one set per application and version. Notes a person has reviewed are kept apart from statistics the machine collects.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Notes</th><th>What they record</th><th>Example from the game</th></tr></thead>
+<tbody>
+<tr><td>Screens</td><td>Known screens, and a cheap way to recognise each</td><td>Main menu: a small image patch of its title; campaign ready: the line <code>[zz_at] READY</code> in the log</td></tr>
+<tr><td>Actions</td><td>Each way to do an action, cheapest first, with its success rate and time</td><td>Close an event pop-up: press its close button through the game’s UI scripting; if that fails, click its position on screen</td></tr>
+<tr><td>Evidence</td><td>The cheapest reliable evidence for each kind of check</td><td>Who owns a region: ask the game through the probe. The terrain around a city: move the camera, take one screenshot, compare with the last version</td></tr>
+<tr><td>Waits</td><td>What signal to wait for at each step, and how long it took</td><td>Click Continue only once the button appears; the READY line comes about 60 s earlier</td></tr>
+<tr><td>Traps</td><td>Known problems, as symptom, cause and fix</td><td>Clicking Continue right after READY is swallowed and loses 60 s</td></tr>
+</tbody></table></div>
+<p>When the application itself changes, only the steps that start failing are demoted and relearned. The rest keep running.</p>
+<h3>The coverage gate</h3>
+<p>Every trick that makes a replay faster (a shorter wait, a skipped pop-up, one screenshot fewer) can take a check down with it, and a report that only lists failures shows nothing. So every test declares up front what it must verify: the state it has to reach, the readings it has to take, the checks it has to pass. Coverage is counted from the checks that actually ran. Anything that can’t be judged automatically is marked unsure and counts only after a person or an agent has reviewed it. A new version that covers less is rejected, however much faster it is.</p>
+<p>We added the gate after two reports like these. One end-turn macro came back all green, but it had never reached the target turn: most of its checks never ran, and a check that doesn’t run can’t fail. Another reported 12 of 12 passed, but seven of those checks only required a count of at least zero.</p>
+<figure class="fig"><a href="../assets/agent-testing/all-green.png"><img src="../assets/agent-testing/all-green.png" alt="An all-green report is not a full check" loading="lazy"/></a><figcaption>Two all-green reports, and what was really checked.</figcaption></figure>
+<h3>Taking on a new application</h3>
+<p>Write a small driver: launch, stop, click, press a key, take a screenshot, read the log, and run a script if the application allows it. Find the cheapest way to read state: a scripting interface, a console, a log, the DOM or accessibility tree, or a database. Explore one round, cut screen fingerprints from its screenshots, write the five kinds of notes, turn the round into a macro, and run it twice. The first run sets the screenshot baselines; the second should need no screenshots at all.</p>
+<h2>Results</h2>
+<p>Our case is a large mod for <em>Total War: Three Kingdoms</em>: new campaigns in different eras, a bigger map, custom starts, several developed in parallel, and every change tried in the real game. Test runs go to several game containers on a remote Linux server and to a Windows machine. On the same task, an agent driving the game by hand took 22 to 46 model turns. The macro took 1 to 3 and used roughly a tenth of the tokens. Wall-clock time didn’t always drop, because the game itself takes that long.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Approach</th>
+<th>Time (s)</th>
+<th>Model turns</th>
+<th>Screenshots</th>
+<th>Tokens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New game, camera to the capital, one shot</td>
+<td>Agent by hand</td>
+<td>548</td>
+<td>22</td>
+<td>9</td>
+<td>\~19M</td>
+</tr>
+<tr>
+<td>New game, camera to the capital, one shot</td>
+<td>A second agent, another vendor</td>
+<td>444</td>
+<td>43</td>
+<td>19</td>
+<td>\~3.2M</td>
+</tr>
+<tr>
+<td>New game, camera to the capital, one shot</td>
+<td>Macro</td>
+<td>186–282</td>
+<td>1–3</td>
+<td>0–2</td>
+<td>\~1.8M (estimated)</td>
+</tr>
+<tr>
+<td>One campaign round: start, load, two turns, save</td>
+<td>Agent by hand</td>
+<td>1,168</td>
+<td>46</td>
+<td>13</td>
+<td>\~19M</td>
+</tr>
+<tr>
+<td>One campaign round: start, load, two turns, save</td>
+<td>Macro</td>
+<td>1,152–1,330</td>
+<td>2</td>
+<td>1</td>
+<td>\~0.8M (estimated)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each row is a single run, not a controlled experiment, and the runs did not happen at the same time. Macro tokens are estimated the same way as the hand-driven ones, not read off a bill. The second agent’s campaign-round run did a somewhat different task, so it is left out.</p>
+<p>The new-game macro took four versions in about an hour and a quarter on its first evening, each one changed after looking at the run before it.</p>
+<figure class="fig"><a href="../assets/agent-testing/first-evening.png"><img src="../assets/agent-testing/first-evening.png" alt="Four versions cut everything except the game&#x27;s own time from 126 s to 41 s" loading="lazy"/></a><figcaption>Source: our test ledger, the hand-driven run and the first four macro runs of this test, 2026-10-25 to 2026-10-26.</figcaption></figure>
+<p>After that the framework became our everyday test tool. Across the whole period, most macro runs needed no more than a few model turns.</p>
+<figure class="fig"><a href="../assets/agent-testing/turns-per-run.png"><img src="../assets/agent-testing/turns-per-run.png" alt="Most macro runs needed four model turns or fewer" loading="lazy"/></a><figcaption>Source: our test ledger, all 1,643 macro runs from 2026-10-25 to 2026-12-16.</figcaption></figure>
+<h2>What we learned</h2>
+<ul>
+<li><strong>A faster test can quietly check less.</strong> Count the checks that actually ran, not the absence of errors, and put the time saved and the checks skipped in the same record.</li>
+<li><strong>Knowledge that isn’t handed over is lost.</strong> Our agent sessions turn over every few days. When a hand-over note didn’t mention the macros, the next session wrote its own test scripts from scratch. When you hand a test to an agent, name the macro it should use.</li>
+<li><strong>In the end, the application is the bottleneck.</strong> In runs that finished, about 72% of the time went to waiting on the game itself. Past that point, only running tests in parallel makes them faster.</li>
+</ul>
+<h2>Limits</h2>
+<ul>
+<li>We have used it on one game only.</li>
+<li>Each before-and-after comparison is a single run.</li>
+<li>Macro token counts are estimates, not a bill.</li>
+<li>By our own coverage rule, the macros in those comparisons haven’t all passed yet.</li>
+</ul>
+<h2>Code</h2>
+<p>The code will be released on GitHub, and the link will be added here. It has two parts.</p>
+<ul>
+<li><strong>The general framework.</strong> How an agent takes on a new application, explores it, compiles and refines macros, and gates each new version on coverage.</li>
+<li><strong>The Total War: Three Kingdoms instance</strong>, in the state it reached after eight weeks: the operating notes, the macros, the Lua probe, and a worked example of each step above.</li>
+</ul>
+<footer>Riteng Zhang (Gavin) · <a href="../projects.html">Back to Portfolio</a></footer>
+</main>
+</body>
+</html>

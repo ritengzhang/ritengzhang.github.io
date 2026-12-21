@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Mods for Total War: Three Kingdoms · Riteng Zhang (Gavin)</title>
+<meta name="description" content="Total War: Three Kingdoms mods by Riteng Zhang (Gavin): two grand campaigns, a new campaign map and a character editor."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--text:#494e52;--heading:#313537;--muted:#6b7379;--link:#24758f;--line:#edf0f2;--max:1180px;
+--ink:#15120e;--ink2:#1f1a14;--paper:#efe7d6;--dim:#b9ad96;--gold:#d9b46a;--gold2:#a9803c}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.6;overflow-x:clip}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+img{max-width:100%}
+.masthead{border-bottom:1px solid var(--line);background:rgba(255,255,255,.96);position:sticky;top:0;z-index:10;backdrop-filter:blur(8px)}
+.masthead-inner{max-width:var(--max);margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.site-title{font-size:19px;font-weight:800;color:var(--heading);letter-spacing:-.02em}
+nav{display:flex;flex-wrap:wrap;gap:20px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.035em}
+nav a{color:#5f666c}nav a.current{color:var(--link)}
+h1,h2,h3{color:var(--heading);line-height:1.22}
+.wrap{max-width:var(--max);margin:0 auto;padding:36px 24px 10px}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+.cn{font-family:"Noto Serif SC","Songti SC","SimSun",serif}
+.dark{background:var(--ink);color:var(--paper)}
+.dark a{color:var(--gold)}
+.dark h2,.dark h3{color:var(--paper)}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;border-radius:6px;padding:10px 16px;font-weight:750;font-size:14.5px;border:1px solid var(--gold2);color:var(--paper)!important}
+.btn:hover{text-decoration:none;background:rgba(217,180,106,.12)}
+.btn.main{background:var(--gold);border-color:var(--gold);color:#1b150c!important}
+.btn.main:hover{background:#e6c27a}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+footer{max-width:var(--max);margin:0 auto;padding:22px 24px 40px;color:var(--muted);font-size:13px}
+.dark footer,.page-dark footer{color:var(--dim)}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.vid{display:block;color:var(--paper)!important}
+.vid .nt{position:absolute;inset:0;display:flex;align-items:flex-end;padding:12px 14px;font-size:14px;line-height:1.35;color:var(--dim);background:linear-gradient(135deg,#2a241c,#17130e)}
+.bili{display:inline-block;margin-top:4px;font-size:12.5px;color:var(--dim)!important}
+.vid:hover{text-decoration:none}
+.vid .th{display:block;position:relative;border-radius:8px;overflow:hidden;aspect-ratio:16/9;background:#2a241c;border:1px solid #3a3226}
+.vid .th img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.vid:hover .th img{transform:scale(1.03)}
+.vid .th::after{content:"";position:absolute;left:50%;top:50%;width:54px;height:38px;margin:-19px 0 0 -27px;border-radius:10px;background:rgba(20,16,12,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='%23efe7d6'/%3E%3C/svg%3E") center/26px no-repeat}
+.vid .vt{display:block;font-size:13.5px;line-height:1.4;margin-top:8px;color:var(--paper)}
+@media(max-width:900px){.masthead{position:static}.masthead-inner{align-items:flex-start;flex-direction:column;gap:12px}nav{gap:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+body.page-dark{background:radial-gradient(ellipse at 20% 0%,#2a2117 0%,var(--ink) 55%) no-repeat,var(--ink);color:var(--paper)}
+body.page-dark main a{color:var(--gold)}
+.band-in{max-width:var(--max);margin:0 auto;padding:44px 24px 0}
+.crumb{font-size:13.5px;color:var(--dim)}.crumb a{color:var(--dim)!important}
+.band-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:end;border-bottom:1px solid #3a3226;padding:18px 0 30px}
+.band-top h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:50px;line-height:1.05;margin:6px 0 12px;font-weight:600;color:var(--paper)}
+.band-top p{color:var(--dim);margin:0;max-width:560px}
+.total{text-align:right}
+.total .n{font-size:84px;line-height:.95;color:var(--gold);font-weight:600;font-variant-numeric:lining-nums}
+.total .l{color:var(--paper);font-size:15px;margin-top:8px}
+.total .s{color:var(--dim);font-size:12.5px;margin-top:6px;max-width:380px;margin-left:auto}
+.mod{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;align-items:center;padding:46px 0;border-bottom:1px solid #2e271e}
+.mod:nth-of-type(even) .shotwrap{order:2}
+.shot{position:relative;display:block;border-radius:10px;overflow:hidden;border:1px solid #4a3f2e;box-shadow:0 22px 50px rgba(0,0,0,.45)}
+.shot img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .4s}
+.shot:hover img{transform:scale(1.02)}
+.play{position:absolute;left:14px;bottom:14px;width:62px;height:44px;border-radius:14px;background:rgba(20,16,12,.7) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='%23efe7d6'/%3E%3C/svg%3E") center/28px no-repeat;transition:background-color .2s}
+.shot:hover .play{background-color:rgba(169,128,60,.9)}
+.cap{display:block;margin-top:10px;font-size:13.5px;color:var(--dim)!important}
+.kind{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2);font-weight:700}
+.mod h2{margin:6px 0 2px;font-size:40px;line-height:1.1;color:var(--gold);font-weight:700}
+.mod .en{font-size:25px;color:var(--paper);font-weight:600;margin:0 0 12px}
+.mod p{margin:0 0 14px;color:#ddd3bf;font-size:15.5px}
+.subs{font-size:14px;color:var(--dim)}.subs b{font-size:24px;color:var(--paper);font-weight:600;margin-right:4px}
+.channels{padding:30px 0 6px;color:var(--dim);font-size:14.5px}
+.back{display:inline-flex;min-height:44px;align-items:center;margin-top:8px}
+@media(max-width:900px){.band-top,.mod{grid-template-columns:1fr}.mod:nth-of-type(even) .shotwrap{order:0}
+.total{text-align:left}.total .s{margin-left:0}.total .n{font-size:64px}.band-top h1{font-size:36px}.mod h2{font-size:32px}.mod{gap:20px;padding:34px 0}}
+</style>
+</head>
+<body class="page-dark">
+<header class="masthead"><div class="masthead-inner">
+<a class="site-title" href="../index.html">Riteng Zhang (Gavin)</a>
+<nav aria-label="Main navigation">
+<a href="../index.html#awards">Awards</a>
+<a href="../index.html#research-projects">Research</a>
+<a href="../index.html#teaching">Teaching</a>
+<a href="../projects.html" class="current" aria-current="page">Portfolio</a>
+</nav></div></header>
+
+<main>
+<div class="band-in">
+<div class="crumb"><a href="../projects.html">Portfolio</a> / Mods</div>
+<div class="band-top">
+<div><div class="kind">Steam Workshop · since September 2026</div>
+<h1>Mods for Total War: Three Kingdoms</h1>
+<p>Two new grand campaigns, a redrawn campaign map, and a character editor.</p></div>
+<div class="total"><div class="n serif">70,854</div><div class="l">cumulative subscriptions</div>
+<div class="s">Counted on 20 December 2026 over all our Workshop items, patches and two smaller mods included. A player who subscribes to a mod and its patch counts twice.</div></div>
+</div>
+<article class="mod" id="mod-384">
+<div class="shotwrap"><a class="shot" href="https://www.youtube.com/watch?v=3DO0zaqfz74" target="_blank" rel="noopener noreferrer" aria-label="Watch on YouTube: 384 · The Shattered North 4.0 (Large Map) for Total War: Three Kingdoms | No DLC required"><img src="../assets/mods/384/hero.jpg" alt="384 · The Shattered North · 淝水之后" loading="lazy"/><span class="play"></span></a></div>
+<div>
+<div class="kind">New grand campaign</div>
+<h2 class="cn" lang="zh">淝水之后</h2>
+<div class="en serif">384 · The Shattered North</div>
+<p>A new grand campaign set in 384 AD. A year after the Battle of the Fei River, Former Qin broke apart: Murong Chui restored Yan north of the Yellow River, Yao Chang rose in the Wei valley, and the north split into rival kingdoms.</p>
+<div class="subs"><b class="serif">39,003</b> cumulative subscriptions</div>
+<div class="btns"><a class="btn main" href="mods/384.html">More about it</a>
+<a class="btn" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3808594996" target="_blank" rel="noopener noreferrer">Steam Workshop</a></div>
+</div>
+</article><article class="mod" id="mod-307">
+<div class="shotwrap"><a class="shot" href="https://www.youtube.com/watch?v=aNUSj3HTBew" target="_blank" rel="noopener noreferrer" aria-label="Watch on YouTube: Total War: Three Kingdoms – 307 BC Warring States: Complete Edition | New Big Map, Playable Xiongnu"><img src="../assets/mods/307/hero.jpg" alt="307 BC · Warring States · 前307 · 纵横捭阖" loading="lazy"/><span class="play"></span></a></div>
+<div>
+<div class="kind">New grand campaign</div>
+<h2 class="cn" lang="zh">前307 · 纵横捭阖</h2>
+<div class="en serif">307 BC · Warring States</div>
+<p>Autumn, 307 BC. King Wu of Qin has died lifting a bronze cauldron, and the same year King Wuling of Zhao puts his army into nomad dress and onto horseback. 26 playable factions and more than 600 people from the histories.</p>
+<div class="subs"><b class="serif">10,688</b> cumulative subscriptions</div>
+<div class="btns"><a class="btn main" href="mods/307.html">More about it</a>
+<a class="btn" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3858118440" target="_blank" rel="noopener noreferrer">Steam Workshop</a></div>
+</div>
+</article><article class="mod" id="mod-new-map">
+<div class="shotwrap"><a class="shot" href="https://www.youtube.com/watch?v=hvh396Pes58" target="_blank" rel="noopener noreferrer" aria-label="Watch on YouTube: Total War: Three Kingdoms – New Map 4.0 | Huai River, Qinling, Sichuan &amp; Liaonan Rebuilt"><img src="../assets/mods/map/hero.jpg" alt="New Map · 新地图" loading="lazy"/><span class="play"></span></a></div>
+<div>
+<div class="kind">Campaign map</div>
+<h2 class="cn" lang="zh">新地图</h2>
+<div class="en serif">New Map</div>
+<p>The whole campaign map redrawn, from Ferghana to Korea: the Sichuan basin ringed by mountains, the Qinling crossed only by its valleys, the Huai a river that armies cannot wade. Our campaigns run on it, and anyone may use it in their own mods.</p>
+<div class="subs"><b class="serif">12,273</b> cumulative subscriptions</div>
+<div class="btns"><a class="btn main" href="mods/new-map.html">More about it</a>
+<a class="btn" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3833754195" target="_blank" rel="noopener noreferrer">Steam Workshop</a></div>
+</div>
+</article><article class="mod" id="mod-custom-characters">
+<div class="shotwrap"><a class="shot" href="https://www.youtube.com/watch?v=oAAGyAPLVHw" target="_blank" rel="noopener noreferrer" aria-label="Watch on YouTube: Custom Characters &amp; Realms 1.0"><img src="../assets/mods/custom/hero.jpg" alt="Custom Characters &amp; Realms · 自建人物 · 自建势力" loading="lazy"/><span class="play"></span></a></div>
+<div>
+<div class="kind">Tool and mod</div>
+<h2 class="cn" lang="zh">自建人物 · 自建势力</h2>
+<div class="en serif">Custom Characters &amp; Realms</div>
+<p>Build your own characters in a browser editor, with their attributes, traits, skills, gear and even a face from your own photo. Then bring them into a new campaign as generals, or as the ruler of a realm with its own name and flag.</p>
+<div class="subs"><b class="serif">2,306</b> cumulative subscriptions</div>
+<div class="btns"><a class="btn main" href="mods/custom-characters.html">More about it</a>
+<a class="btn" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3851493635" target="_blank" rel="noopener noreferrer">Steam Workshop</a></div>
+</div>
+</article>
+<div class="channels">More videos on <a href="https://www.youtube.com/@OzymandiasStudio" target="_blank" rel="noopener noreferrer">YouTube</a> and <a href="https://space.bilibili.com/3747565665258589" target="_blank" rel="noopener noreferrer">Bilibili</a>.</div>
+<a class="back" href="../projects.html">← Portfolio</a>
+</div>
+</main>
+<footer>Riteng Zhang (Gavin) · <a href="../index.html">Home</a></footer>
+</body>
+</html>

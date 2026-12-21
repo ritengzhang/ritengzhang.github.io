@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Portfolio · Riteng Zhang (Gavin)</title>
+<meta name="description" content="Writing and Total War: Three Kingdoms mods by Riteng Zhang (Gavin)."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--text:#494e52;--heading:#313537;--muted:#6b7379;--link:#24758f;--line:#edf0f2;--max:1180px;
+--ink:#15120e;--ink2:#1f1a14;--paper:#efe7d6;--dim:#b9ad96;--gold:#d9b46a;--gold2:#a9803c}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.6;overflow-x:clip}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+img{max-width:100%}
+.masthead{border-bottom:1px solid var(--line);background:rgba(255,255,255,.96);position:sticky;top:0;z-index:10;backdrop-filter:blur(8px)}
+.masthead-inner{max-width:var(--max);margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.site-title{font-size:19px;font-weight:800;color:var(--heading);letter-spacing:-.02em}
+nav{display:flex;flex-wrap:wrap;gap:20px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.035em}
+nav a{color:#5f666c}nav a.current{color:var(--link)}
+h1,h2,h3{color:var(--heading);line-height:1.22}
+.wrap{max-width:var(--max);margin:0 auto;padding:36px 24px 10px}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+.cn{font-family:"Noto Serif SC","Songti SC","SimSun",serif}
+.dark{background:var(--ink);color:var(--paper)}
+.dark a{color:var(--gold)}
+.dark h2,.dark h3{color:var(--paper)}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;border-radius:6px;padding:10px 16px;font-weight:750;font-size:14.5px;border:1px solid var(--gold2);color:var(--paper)!important}
+.btn:hover{text-decoration:none;background:rgba(217,180,106,.12)}
+.btn.main{background:var(--gold);border-color:var(--gold);color:#1b150c!important}
+.btn.main:hover{background:#e6c27a}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+footer{max-width:var(--max);margin:0 auto;padding:22px 24px 40px;color:var(--muted);font-size:13px}
+.dark footer,.page-dark footer{color:var(--dim)}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.vid{display:block;color:var(--paper)!important}
+.vid .nt{position:absolute;inset:0;display:flex;align-items:flex-end;padding:12px 14px;font-size:14px;line-height:1.35;color:var(--dim);background:linear-gradient(135deg,#2a241c,#17130e)}
+.bili{display:inline-block;margin-top:4px;font-size:12.5px;color:var(--dim)!important}
+.vid:hover{text-decoration:none}
+.vid .th{display:block;position:relative;border-radius:8px;overflow:hidden;aspect-ratio:16/9;background:#2a241c;border:1px solid #3a3226}
+.vid .th img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.vid:hover .th img{transform:scale(1.03)}
+.vid .th::after{content:"";position:absolute;left:50%;top:50%;width:54px;height:38px;margin:-19px 0 0 -27px;border-radius:10px;background:rgba(20,16,12,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='%23efe7d6'/%3E%3C/svg%3E") center/26px no-repeat}
+.vid .vt{display:block;font-size:13.5px;line-height:1.4;margin-top:8px;color:var(--paper)}
+@media(max-width:900px){.masthead{position:static}.masthead-inner{align-items:flex-start;flex-direction:column;gap:12px}nav{gap:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.intro{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:21px;line-height:1.5;color:#5b6368;max-width:760px;margin:2px 0 30px;padding-left:16px;border-left:3px solid #d6dee2}
+.wrap h1{font-size:34px;margin:0 0 10px;letter-spacing:-.02em}
+.posts{display:grid;gap:26px;padding-bottom:30px}
+.post{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:center;border:1px solid #e3e8eb;border-radius:14px;padding:22px;background:#fff;box-shadow:0 1px 2px rgba(20,30,40,.04);transition:box-shadow .25s,border-color .25s}
+.post:hover{box-shadow:0 14px 34px rgba(20,30,40,.10);border-color:#d3dde2}
+.pic{display:block;border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:#111}
+.pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.post:hover .pic img{transform:scale(1.02)}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;background:#15120e}
+.mosaic img{aspect-ratio:auto}
+.meta{color:var(--muted);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.post h2{font-size:27px;margin:8px 0 10px;letter-spacing:-.01em}
+.post h2 a{color:var(--heading)}
+.post p{margin:0 0 14px;font-size:16px}
+.figs{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0 0 12px;color:var(--muted);font-size:14px}
+.figs b{display:block;font-size:26px;line-height:1.1;color:var(--heading);font-weight:700;letter-spacing:-.01em}
+.rd{display:inline-flex;min-height:44px;align-items:center;font-weight:800}
+@media(max-width:900px){.post{grid-template-columns:1fr;gap:18px;padding:16px}.post h2{font-size:23px}}
+</style>
+</head>
+<body>
+<header class="masthead"><div class="masthead-inner">
+<a class="site-title" href="index.html">Riteng Zhang (Gavin)</a>
+<nav aria-label="Main navigation">
+<a href="index.html#awards">Awards</a>
+<a href="index.html#research-projects">Research</a>
+<a href="index.html#teaching">Teaching</a>
+<a href="projects.html" class="current" aria-current="page">Portfolio</a>
+</nav></div></header>
+
+<main>
+<div class="wrap">
+<h1>Portfolio</h1>
+<p class="intro">Side work from my hobbies and interests, separate from my research.</p>
+<div class="posts">
+<article class="post" id="agent-testing">
+<a class="pic" href="projects/agent-testing-framework.html" aria-label="Read the post"><img src="assets/agent-testing/cover.jpg" alt="Same test, same result: 22 model turns and about 19M tokens when the coding agent clicks through it, 1 to 3 turns and about 1.8M tokens with the compiled script"/></a>
+<div>
+<div class="meta">Blog post · December 2026</div>
+<h2><a href="projects/agent-testing-framework.html">A Framework for Fast, Coverage-Checked GUI Regression Testing of Large Software with Coding Agents</a></h2>
+<p>When a coding agent changes large software, it has to run regression tests to check that nothing broke, and on hard engineering problems it runs them again and again on the same small details. Each check is a long chain of steps: open the application, decide where to click, read a screenshot, decide again. Every step is a model call with many tokens, and the next check repeats them all. This framework compiles a check the agent has worked out into a fixed sequence of commands and skill calls, so later runs execute it quickly and the model steps in only when something is new. Every run records which checks it made, so a faster test cannot quietly check less.</p>
+<a class="rd" href="projects/agent-testing-framework.html">Read the post →</a>
+</div>
+</article>
+<article class="post" id="mods">
+<a class="pic mosaic" href="projects/mods.html" aria-label="See the mods"><img src="assets/mods/384/hero.jpg" alt="" loading="lazy"/><img src="assets/mods/307/hero.jpg" alt="" loading="lazy"/><img src="assets/mods/map/hero.jpg" alt="" loading="lazy"/><img src="assets/mods/custom/hero.jpg" alt="" loading="lazy"/></a>
+<div>
+<div class="meta">Mods · Steam Workshop · since September 2026</div>
+<h2><a href="projects/mods.html">Mods for Total War: Three Kingdoms</a></h2>
+<p>Two new grand campaigns, a redrawn campaign map, and a character editor.</p>
+<div class="figs"><div><b>70,854</b>cumulative subscriptions</div></div>
+<a class="rd" href="projects/mods.html">See the mods →</a>
+</div>
+</article>
+</div>
+</div>
+</main>
+<footer>Riteng Zhang (Gavin) · <a href="index.html">Home</a></footer>
+</body>
+</html>
