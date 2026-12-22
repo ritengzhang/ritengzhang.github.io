@@ -8,7 +8,7 @@ by hand: python tools/update_counts.py [--dry]
 - New Workshop items of the profile are found by themselves and sorted by title (title_rules, first match wins). One that
   matches no rule goes to "unsorted" and counts in the total only.
 - others_on_the_map: items by other people that use our map directly (map packs, mods with the map built in, compatibility patches). They count for New Map and in the total.
-- In the pages, data-count="..." marks a number and data-count-date marks the date. Any problem stops the script before a
+- In the pages, data-count="..." marks a number. Any problem stops the script before a
   page is touched.
 """
 import datetime
@@ -94,11 +94,10 @@ def main(dry=False):
         if not keys or set(keys) - set(num):
             sys.exit("%s: number marks missing or unknown: %s" % (p, keys))
         seen |= set(keys)
-        s = re.sub(r'(data-count="([\w-]+)">)[\d,]+', lambda m: m.group(1) + "{:,}".format(num[m.group(2)]), s)
-        pages[p] = re.sub(r"(data-count-date>)[^<]+", lambda m: m.group(1) + d["date"], s)
-    if {"total", "own", "others"} - seen:
+        pages[p] = re.sub(r'(data-count="([\w-]+)">)[\d,]+', lambda m: m.group(1) + "{:,}".format(num[m.group(2)]), s)
+    if "total" not in seen:
         sys.exit("a page lost its total")
-    for m in sorted(set(num) - seen):
+    for m in sorted(set(num) - seen - {"own", "others"}):
         if num[m]:
             print("no card shows %s yet: its %d count in the total only" % (m, num[m]))
     print(d["date"], num)
