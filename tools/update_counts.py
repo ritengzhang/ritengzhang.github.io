@@ -23,7 +23,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "tools", "workshop_counts.json")
 API = "https://api.steampowered.com/ISteamRemoteStorage/GetPublishedFileDetails/v1/"
 PAGES = ["projects.html", "projects/mods.html"] + ["projects/mods/%s.html" % m for m in
-                                                   ("384", "307", "new-map", "custom-characters")]
+                                                   ("618", "384", "307", "new-map", "custom-characters")]
 
 
 def get(url, data=None):
